@@ -11,4 +11,6 @@ Static site for Blue Rock Repair, a plumbing, air conditioning, and heating comp
 
 ## Deploy
 
-Publish the contents of `dist/`, not the repository root. The host should serve `index.html` at the site root so `/assets/...`, `robots.txt`, and `sitemap.xml` resolve.
+Netlify builds from the repository root and publishes `dist/`. In Site configuration → Build & deploy → Build settings, leave **Base directory** empty. The build command is `npm run build` and the publish directory is `dist`, which matches `netlify.toml`.
+
+`dist/` is created by the build and is not in the repo. Setting it as the base directory makes the build fail before it starts.
